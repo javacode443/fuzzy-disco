@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.QicaibaikeDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.QicaibaikeEntity" id="qicaibaikeMap">
+        <result property="qicaimingcheng" column="qicaimingcheng"/>
+        <result property="tupian" column="tupian"/>
+        <result property="qicaifenlei" column="qicaifenlei"/>
+        <result property="qicaicanshu" column="qicaicanshu"/>
+        <result property="pinpai" column="pinpai"/>
+        <result property="xinghao" column="xinghao"/>
+        <result property="qicaixiangqing" column="qicaixiangqing"/>
+        <result property="storeupnum" column="storeupnum"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.QicaibaikeView" >
+
+		SELECT  qicaibaike.* FROM qicaibaike  qicaibaike 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.QicaibaikeView" >
+		SELECT * FROM qicaibaike  qicaibaike <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

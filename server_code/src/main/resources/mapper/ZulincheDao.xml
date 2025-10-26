@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ZulincheDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ZulincheEntity" id="zulincheMap">
+        <result property="zulinbianhao" column="zulinbianhao"/>
+        <result property="qicaimingcheng" column="qicaimingcheng"/>
+        <result property="zulinjiage" column="zulinjiage"/>
+        <result property="yajin" column="yajin"/>
+        <result property="shuliang" column="shuliang"/>
+        <result property="zulintianshu" column="zulintianshu"/>
+        <result property="zongjine" column="zongjine"/>
+        <result property="zulinshijian" column="zulinshijian"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="shoujihaoma" column="shoujihaoma"/>
+        <result property="ispay" column="ispay"/>
+        <result property="zulinzhuangtai" column="zulinzhuangtai"/>
+        <result property="userid" column="userid"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ZulincheView" >
+
+		SELECT  zulinche.* FROM zulinche  zulinche 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ZulincheView" >
+		SELECT * FROM zulinche  zulinche <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
